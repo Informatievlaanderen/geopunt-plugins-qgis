@@ -6,11 +6,13 @@ from qgis.core import (
     QgsColorRampShader, QgsSingleBandPseudoColorRenderer, QgsGeometry
 )
 
-URL_DHM = "https://geo.api.vlaanderen.be/el-dtm/wcs"
+URL_DHM = "https://geo.api.vlaanderen.be/DHMV/wcs?service=wcs&request=getcapabilities"
 
 class dhm:
     def __init__(self) -> None:
         self.dhmlayer = self.dhmLayer()
+        if self.dhmlayer is None:
+            raise RuntimeError(f"Kan hoogte laag niet openen: {URL_DHM}")
         self.crs = self.dhmlayer.crs()
         self.dhmProvider = self.dhmlayer.dataProvider()
         self.nodata = self.dhmProvider.sourceNoDataValue(1)
@@ -24,7 +26,8 @@ class dhm:
         Returns:
             QgsRasterLayer: An instance of the DTM layer.
         """
-        url = f"{dtm_url}?IgnoreAxisOrientation=1&dpiMode=7&identifier=EL.GridCoverage.DTM&url={dtm_url}"
+        wcs_url = dtm_url.split("?", 1)[0]
+        url = f"{wcs_url}?IgnoreAxisOrientation=1&dpiMode=7&identifier=DHMVII_DTM_1m&url={wcs_url}"
         dhmlayer = QgsRasterLayer(url, 'Hoogtemodel', 'wcs') 
         dhmProvider = dhmlayer.dataProvider()
         if dhmlayer.isValid():
@@ -44,7 +47,7 @@ class dhm:
 
             dhmlayer.setRenderer(renderer)
             return dhmlayer
-        raise Exception(f"Kan hoogte laag niet openen: {dtm_url}")
+        raise RuntimeError(f"Kan hoogte laag niet openen: {dtm_url}")
 
     def identify(self, xy: QgsPointXY, bbox: QgsRectangle = QgsRectangle(), w: int = 0, h: int = 0) -> Tuple[float, float, float]:
         """

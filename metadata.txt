@@ -23,7 +23,7 @@ about=Geopunt4Qgis - “Geopunt voor QGIS” is de plug-in voor de QGIS open sou
     - Search for parcels.
     - Search for layers via the Datavindplaats.
 
-version=2.7.0.6
+version=2.7.0.7
 author=Kay Warrie
 email=kaywarrie@gmail.com 
 
@@ -31,7 +31,11 @@ email=kaywarrie@gmail.com
 
 # Optional items:
 # Uncomment the following line and add your changelog entries:
-changelog=Aanpassingen 10/09/2026
+changelog=Aanpassingen 17/12/2026
+    ----------------------
+    - Fix plugin startup when the DHM service is unavailable
+    - Update the DHM WCS endpoint and coverage
+    Aanpassingen 10/09/2026
     ----------------------
     - Migration to QGIS4
     - Fix UI Icons not appearing 

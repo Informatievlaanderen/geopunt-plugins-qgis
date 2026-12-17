@@ -37,8 +37,7 @@ class geopunt4Qgis(object):
         self.batchgeoDlg = geopunt4QgisBatcGeoCodeDialog(self.iface) 
         self.poiDlg = geopunt4QgisPoidialog(self.iface)        
         self.settingsDlg = geopunt4QgisSettingsDialog()
-        if mathplotlibWorks : 
-            self.elevationDlg = geopunt4QgisElevationDialog(self.iface)
+        self.elevationDlg = None
         self.datacatalogusDlg = geopunt4QgisDataCatalog(self.iface)
         self.parcelDlg = geopunt4QgisParcelDlg(self.iface)
         self.aboutDlg = geopunt4QgisAboutDialog()
@@ -204,6 +203,12 @@ class geopunt4Qgis(object):
              QCoreApplication.translate("geopunt4Qgis" ,
             "Deze functie kan niet geladen worden door het ontbreken van of een fout in matplotlib") )
           return
+        if self.elevationDlg is None:
+          try:
+            self.elevationDlg = geopunt4QgisElevationDialog(self.iface)
+          except RuntimeError as error:
+            QMessageBox.critical(None, "Error", str(error))
+            return
         'show the dialog'
         if self.elevationDlg.isVisible():
            self.elevationDlg.showNormal()

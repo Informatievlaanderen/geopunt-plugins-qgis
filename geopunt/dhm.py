@@ -19,7 +19,7 @@ class dhm:
         Create new Raster layer the DHM-WCS of Flanders: {URL_DHM}
 
         Returns:
-            QgsRasterLayer: A instance of the DTM or if it can't connect None
+            QgsRasterLayer: An instance of the DTM layer.
         """
         url = dtm_url+"?IgnoreAxisOrientation=1&dpiMode=7&identifier=EL.GridCoverage.DTM&url="+dtm_url
         dhmlayer = QgsRasterLayer(url, 'Hoogtemodel', 'wcs') 
@@ -42,7 +42,7 @@ class dhm:
             dhmlayer.setRenderer(renderer)
             # dhmlayer.triggerRepaint()
             return dhmlayer
-        return None
+        raise RuntimeError("Kan hoogte laag niet openen: {}".format(dtm_url))
 
         
     def identify(self, xy:QgsPointXY, bbox:QgsRectangle=QgsRectangle(), w:int=0, h:int=0) -> Tuple[float, float, float]:

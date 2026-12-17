@@ -22,7 +22,7 @@ about=Geopunt4Qgis - “Geopunt voor QGIS” is de plug-in voor de QGIS open sou
     - Search for parcels.
     - Search for layers via the Datavindplaats.
 
-version=2.5.0.4
+version=2.5.0.5
 author=Kay Warrie
 email=kaywarrie@gmail.com 
 
@@ -60,6 +60,7 @@ changelog=Aanpassingen 27/2/2026
     -	Typo: QGIS official plug-in pagina aanpassingen	
 
     Hoogte: 
+    -	Bug: Plugin start niet op wanneer de DHM-service niet beschikbaar is
     -	Bug: Hoogteprofiel trace marker in ETRS89	
     -	Bug: Tekenlijn volgt de cursor niet tijdens het tekenen	
     -	Bug: Geopunt metadatacenter en catalogus URL’s verschijnen niet altijd	

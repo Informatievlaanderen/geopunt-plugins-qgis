@@ -58,8 +58,9 @@ compile: $(UI_FILES) $(RESOURCE_FILES)
 %_rc.py : %.qrc
 	pyrcc5 -o  $*_rc.py  $<
 
-%.py : %.ui
+%.py : %.ui Makefile
 	pyuic5 --import-from=. -o $@ $<
+	python -c "from pathlib import Path; p = Path('$@'); p.write_text(p.read_text(encoding='utf-8').replace('from PyQt5 import', 'from qgis.PyQt import'), encoding='utf-8')"
 
 run: deploy
 	$(QGISBIN) --profiles-path $(PROFILEPATH) --profile $(PROFILENAME)
@@ -81,7 +82,7 @@ derase:
 # The zip target deploys the plugin and creates a zip file with the deployed
 # content. You can then upload the zip file on http:\\plugins.qgis.org
 # [KW]: replaced by my own python script, that I can use on windows
-zip:
+zip: compile
 	python $(CURDIR)\script\packPlugin4upload.py
 
 
